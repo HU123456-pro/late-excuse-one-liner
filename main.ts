@@ -3,7 +3,8 @@
 // Craft note:
 // Two culprits stack (the self-moving invite, the cat on the keys) and the
 // punchline concedes the argument to the cat, which is what makes it
-// repeatable.
+// repeatable. Deliberately different from the sibling late-excuse entry:
+// domestic chaos here, neighborly rescue there.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
