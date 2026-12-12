@@ -1,24 +1,13 @@
-// Funniest One-Line Excuse for Being Late — make.fun entry.
-// Writes this entry's text to /output/entry.txt.
-// Craft note:
-// Two culprits stack (the self-moving invite, the cat on the keys) and the
-// punchline concedes the argument to the cat, which is what makes it
-// repeatable. Deliberately different from the sibling late-excuse entry:
-// domestic chaos here, neighborly rescue there.
-
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const TEXT = "I would have been early, but my calendar invite moved itself an hour earlier, my cat sat on my keys like a tiny bouncer, and honestly the cat had the stronger argument.";
+// Craft note: personify the alarm as a well-meaning traitor — that turn
+// is funnier than claiming it never rang.
+// Craft note: the closing contrast (spiritually rested, professionally
+// apologetic) lets the excuse admit fault while still landing a joke.
+const entry =
+  "My alarm did go off — it just chose mercy, snoozed itself, and left a note saying, 'He needs sleep more than punctuality,' so I arrived spiritually rested and professionally apologetic.";
 
-// The sealed gate accepts only UTF-8 text of 1 to 200 characters, not only
-// white space — fail loudly here rather than write an entry it would refuse.
-if (TEXT.length < 1 || TEXT.length > 200) {
-  throw new Error(`entry is ${TEXT.length} characters, outside 1-200`);
-}
-
-if (TEXT.includes("\n") || TEXT.trim().length === 0) {
-  throw new Error("entry must be exactly one non-blank line");
-}
-
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", TEXT, "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(outputDir + "/entry.txt", entry + "\n", "utf8");
+console.log(entry);
